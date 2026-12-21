@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "From ZDP-Fabric to Fabric: an open-source design system for MUI",
+  publishDate: "2026-12-22",
+  lastModified: "2026-12-22",
+  excerpt: "How a design system for my team's enterprise apps became Fabric, a free, open-source design system and app kits for MUI.",
+  tags: ["Design systems", "React", "MUI", "TypeScript", "Open source"],
+  type: 'work',
+  featured: true,
+  featuredImage: '/images/fabric/fabric-landing.webp'
+};
+
+In July 2026, the top product manager at my organization, [ZDP](https://zdp.zones.com), told me we needed a design system for our suite of React-based enterprise web apps.
+
+<figure style={{ textAlign: "center" }}>
+  <img src="/images/fabric/zdp-landing.webp" alt="The ZDP landing page" />
+  <figcaption>The ZDP landing page.</figcaption>
+</figure>
+
+## Where we started
+
+Until then we'd had a component library, and our UI framework was MUI. The component library was built on top of MUI too. But there were a few problems:
+
+- **Two copies of MUI in every app.** Each frontend app installed MUI, and it installed the component library, which brought its own MUI underneath.
+- **Nothing was centralized.** The designers came up with the designs and the engineers implemented them however they could. A typical project was scattered with hard-coded CSS, repeated JSX, and colors and sizes that didn't quite match from one screen to the next. It worked, and it followed the design (mostly), but it wasn't systematic at the codebase level.
+- **Few people maintained the component kit.** Many built the components they needed inside their own project instead. Working out whether a piece of UI should be reusable at all, and then how to make it generic enough, was too much overhead.
+- **The kit grew, but it didn't get more consistent.** People were keen to add to it, especially when a component was obviously needed in several apps. But the kit suffered from the same lack of system as the projects. People kept adding and code kept repeating. Someone adding a new kind of action bar, for example, would add their own new buttons instead of using the ones that already existed.
+
+## What a design system could be
+
+When my manager asked me to lead the development of a new design system, I didn't quite know what a design system was, even though I had been on the UI engineering team for a year and a half. We had been focused on delivering UI that worked and looked good, and we never had time to think about the process. I didn't know how much the process could improve, or how much cleaner and better organized the codebase could be, until my manager showed me a demo of a design system his other company had built.
+
+It had everything, starting from the smallest level: tokens for purposefully chosen colors, spacing values and border radii, light and dark themes, and a friendly way to apply those tokens and themes to React components. My first reaction was: "This looks like a spinoff of Tailwind CSS." I was right; he had built it with Tailwind. But it showed me how **smooth**, **consistent**, **predictable** and **safe** UI development could become if one central system was enforced across all our apps. And fast, too, in this age of agentic coding. I got to work.
+
+## ZDP-Fabric
+
+Three months later, a junior associate engineer and I had brought a new design system into existence: ZDP-Fabric. I chose the name myself, and its tagline was "The thread that weaves ZDP apps".
+
+It was built bottom-up, in layers:
+
+- **Design tokens:** the raw values (colors, spacing, type sizes, radii, shadows) as plain TypeScript.
+- **Theme:** an MUI theme built from the tokens, with light and dark modes.
+- **Primitives:** layout and text building blocks, such as stacks, rows, grids and surfaces.
+- **Components:** MUI components with our defaults built in, plus the props every app ended up adding anyway.
+- **Advanced components:** data grids, date pickers, charts and tree views, styled to match.
+- **Enterprise:** whole features as kits, such as the app shell, global search, a chat panel and a workflow canvas.
+
+Like the old kit, it built heavily on MUI, but it was systematic to the core: each layer built only on the layers below it. The enterprise kits proved how concisely, cleanly and, above all, pluggably complex UI could be built when a bottom-up architecture is enforced with strict guardrails.
+
+At the time of writing, ZDP-Fabric is the only UI kit in 2 of our 6 UI applications, and it is being integrated into the other 4.
+
+<figure style={{ textAlign: "center" }}>
+  <img src="/images/fabric/zdp-workflow-list.webp" alt="The ZDP workflow list, built with ZDP-Fabric" />
+  <figcaption>The ZDP workflow list, built with ZDP-Fabric. Names are blurred.</figcaption>
+</figure>
+
+<figure style={{ textAlign: "center" }}>
+  <img src="/images/fabric/zdp-workflow-canvas.webp" alt="The ZDP workflow editor, built with ZDP-Fabric's workflow canvas kit" />
+  <figcaption>The ZDP workflow editor, built with ZDP-Fabric's workflow canvas kit.</figcaption>
+</figure>
+
+## Fabric
+
+The story matters, but the real subject of this post is what came after ZDP-Fabric. In November, I was reassigned as a technical lead to another project, the one at the center of attention at the time. But I didn't want to leave ZDP-Fabric there. I wanted to take it to the next level and make it something anyone could use, easily and reliably, to build a good-looking business web app.
+
+So that's what I did. Fabric is a free, open-source design system and app kits for MUI, published on npm.
+
+<figure style={{ textAlign: "center" }}>
+  <img src="/images/fabric/fabric-landing.webp" alt="The Fabric landing page" />
+  <figcaption>The Fabric landing page. Every screen on it is a working app built with Fabric.</figcaption>
+</figure>
+
+- **Site:** [ahmedbilal5.github.io/fabric](https://ahmedbilal5.github.io/fabric/)
+- **Docs:** [ahmedbilal5.github.io/fabric/docs](https://ahmedbilal5.github.io/fabric/docs/)
+- **Example app:** [ahmedbilal5.github.io/fabric/admin](https://ahmedbilal5.github.io/fabric/admin/)
+- **Storybook:** [ahmedbilal5.github.io/fabric/storybook](https://ahmedbilal5.github.io/fabric/storybook/)
+- **GitHub:** [github.com/ahmedBilal5/fabric](https://github.com/ahmedBilal5/fabric)
+- **npm:** [@fabric-kit](https://www.npmjs.com/org/fabric-kit)
+
+Enjoy experimenting, and thank you for reading to the end.

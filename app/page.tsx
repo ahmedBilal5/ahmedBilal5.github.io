@@ -8,7 +8,7 @@ import { formatDate, getAllPosts } from "./_lib/posts";
 export default async function Portfolio() {
   const currentCompany = "Zones LLC";
   // Placeholders: swap in the real URLs when the sites are live
-  const fabricUrl = "#";
+  const fabricUrl = "https://ahmedbilal5.github.io/fabric/";
   const chaunsaLabsUrl = "#";
 
   const featuredBlogs = (await getAllPosts("blogs"))

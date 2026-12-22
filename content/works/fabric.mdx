@@ -9,7 +9,7 @@ export const metadata = {
   featuredImage: '/images/fabric/fabric-landing.webp'
 };
 
-In July 2026, the top product manager at my organization, [ZDP](https://zdp.zones.com), told me we needed a design system for our suite of React-based enterprise web apps.
+Around four months ago, in July 2026, the top product manager at my organization, [ZDP](https://zdp.zones.com), told me we needed a design system for our suite of React-based enterprise web apps.
 
 <figure style={{ textAlign: "center" }}>
   <img src="/images/fabric/zdp-landing.webp" alt="The ZDP landing page" />
@@ -18,24 +18,26 @@ In July 2026, the top product manager at my organization, [ZDP](https://zdp.zone
 
 ## Where we started
 
-Until then we'd had a component library, and our UI framework was MUI. The component library was built on top of MUI too. But there were a few problems:
+We'd always had a component library, and our UI framework of choice had been MUI. The component library was built on top of MUI too. But there were a few problems:
 
-- **Two copies of MUI in every app.** Each frontend app installed MUI, and it installed the component library, which brought its own MUI underneath.
-- **Nothing was centralized.** The designers came up with the designs and the engineers implemented them however they could. A typical project was scattered with hard-coded CSS, repeated JSX, and colors and sizes that didn't quite match from one screen to the next. It worked, and it followed the design (mostly), but it wasn't systematic at the codebase level.
-- **Few people maintained the component kit.** Many built the components they needed inside their own project instead. Working out whether a piece of UI should be reusable at all, and then how to make it generic enough, was too much overhead.
-- **The kit grew, but it didn't get more consistent.** People were keen to add to it, especially when a component was obviously needed in several apps. But the kit suffered from the same lack of system as the projects. People kept adding and code kept repeating. Someone adding a new kind of action bar, for example, would add their own new buttons instead of using the ones that already existed.
+- MUI and the component library (with its own MUI under the hood) were installed side by side in every frontend app.
+- There was nothing centralized. The designers came up with the designs, and the engineers implemented them however they could. A typical project was scattered with hard-coded CSS, repetitive JSX and visual inconsistencies of color and size in many places. It worked, and it adhered to the design (mostly), but it wasn't systematic at the codebase level.
+- Few people made the effort to maintain the component kit. Many just built the components they needed locally inside their project, because the mental overhead was too much: judging whether a piece of UI should be a reusable component in the first place, and then working out how to make it generic enough.
+- There was more interest in adding stuff to it, especially when it was obvious that a component would be needed across multiple apps. But while the kit was the place for reusable UI, it suffered from the same lack of system that the projects did. People kept adding, code kept repeating. For example, someone adding a new type of action bar would also add their own new buttons instead of seeing how to plug in the ones that already existed.
 
 ## What a design system could be
 
-When my manager asked me to lead the development of a new design system, I didn't quite know what a design system was, even though I had been on the UI engineering team for a year and a half. We had been focused on delivering UI that worked and looked good, and we never had time to think about the process. I didn't know how much the process could improve, or how much cleaner and better organized the codebase could be, until my manager showed me a demo of a design system his other company had built.
+At first, when my manager asked me to lead the development of a new design system, I didn't quite know what a design system was, even though I had been part of the UI engineering team for a year and a half. We had been working the way we had always worked, focused on delivering functional, good-looking UI, and never really had the time to ponder the process. In fact, I didn't even know how much the process could be improved, and the codebase cleaned up and organized, until my manager showed me a demo of what his other company had been building. And it was good.
 
-It had everything, starting from the smallest level: tokens for purposefully chosen colors, spacing values and border radii, light and dark themes, and a friendly way to apply those tokens and themes to React components. My first reaction was: "This looks like a spinoff of Tailwind CSS." I was right; he had built it with Tailwind. But it showed me how **smooth**, **consistent**, **predictable** and **safe** UI development could become if one central system was enforced across all our apps. And fast, too, in this age of agentic coding. I got to work.
+It had everything, from the smallest level up: tokens for purposefully chosen colors, spacing values and border radii, light and dark themes, and a friendly interface for applying those tokens and themes to React components. My first reaction to him was: "This looks like a spinoff of Tailwind CSS." I was right; he had built it with Tailwind. But it awakened me to how **smooth**, **consistent**, **predictable** and **safe** UI development could become (not to mention fast, in this age of agentic coding) if one centralized system was enforced across all our apps.
+
+I got to work.
 
 ## ZDP-Fabric
 
-Three months later, a junior associate engineer and I had brought a new design system into existence: ZDP-Fabric. I chose the name myself, and its tagline was "The thread that weaves ZDP apps".
+Fast forward three months, and a junior associate engineer and I had brought a new design system into existence: ZDP-Fabric. The name was something I chose myself, and the tagline was "The thread that weaves ZDP apps."
 
-It was built bottom-up, in layers:
+It was built bottom-up, in a layered architecture:
 
 - **Design tokens:** the raw values (colors, spacing, type sizes, radii, shadows) as plain TypeScript.
 - **Theme:** an MUI theme built from the tokens, with light and dark modes.
@@ -44,9 +46,9 @@ It was built bottom-up, in layers:
 - **Advanced components:** data grids, date pickers, charts and tree views, styled to match.
 - **Enterprise:** whole features as kits, such as the app shell, global search, a chat panel and a workflow canvas.
 
-Like the old kit, it built heavily on MUI, but it was systematic to the core: each layer built only on the layers below it. The enterprise kits proved how concisely, cleanly and, above all, pluggably complex UI could be built when a bottom-up architecture is enforced with strict guardrails.
+It built heavily on MUI, like its predecessor, but it was systematic to the core: each layer built on the layers before it, sometimes on them alone. The enterprise kits gave working proof of how concisely, cleanly and, most importantly, pluggably complex UI could be built when a bottom-up architecture is enforced through strict guardrails.
 
-At the time of writing, ZDP-Fabric is the only UI kit in 2 of our 6 UI applications, and it is being integrated into the other 4.
+As of today, ZDP-Fabric is already the sole UI kit in 2 of our 6 UI applications, and it's being integrated into the other 4.
 
 <figure style={{ textAlign: "center" }}>
   <img src="/images/fabric/zdp-workflow-list.webp" alt="The ZDP workflow list, built with ZDP-Fabric" />
@@ -60,9 +62,9 @@ At the time of writing, ZDP-Fabric is the only UI kit in 2 of our 6 UI applicati
 
 ## Fabric
 
-The story matters, but the real subject of this post is what came after ZDP-Fabric. In November, I was reassigned as a technical lead to another project, the one at the center of attention at the time. But I didn't want to leave ZDP-Fabric there. I wanted to take it to the next level and make it something anyone could use, easily and reliably, to build a good-looking business web app.
+While the story is essential to every journey, the real purpose of this post is what came after ZDP-Fabric. A month ago, I was reassigned as a technical lead to another project, the one at the center of attention. But I didn't want to leave ZDP-Fabric there. I wanted to take it to the next level and make it something anyone could easily and reliably use to build a beautiful business web app.
 
-So that's what I did. Fabric is a free, open-source design system and app kits for MUI, published on npm.
+So that's what I did. Introducing Fabric, a free, open-source design system and app kits for MUI:
 
 <figure style={{ textAlign: "center" }}>
   <img src="/images/fabric/fabric-landing.webp" alt="The Fabric landing page" />
@@ -76,4 +78,4 @@ So that's what I did. Fabric is a free, open-source design system and app kits f
 - **GitHub:** [github.com/ahmedBilal5/fabric](https://github.com/ahmedBilal5/fabric)
 - **npm:** [@fabric-kit](https://www.npmjs.com/org/fabric-kit)
 
-Enjoy experimenting, and thank you for reading to the end.
+Enjoy experimenting! Thank you for reading to the end.
